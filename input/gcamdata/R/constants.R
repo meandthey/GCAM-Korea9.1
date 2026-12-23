@@ -1281,6 +1281,7 @@ gcamusa.DUST <- TRUE
 ##################################
 ########### GCAM-Korea ###########
 ##################################
+gcamkorea.KOR_CODE <- 28
 
 #Exchange rate
 #Source: World Bank, https://data.worldbank.org/indicator/PA.NUS.FCRF?end=2017&locations=KR&start=1960&view=chart

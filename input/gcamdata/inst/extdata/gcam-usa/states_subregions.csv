@@ -1,35 +1,35 @@
-# File: states_subregions.csv,,,,,,
-# Title: State codes-names-groupings mappings,,,,,,
-# Units: NA,,,,,,
-# Source:  None (mapping of state groupings found in various datasets used in GCAM-USA data processing),,,,,,
-# Description: Mapping between state codes, state names, and state groupings found in various inventories relevant for GCAM-USA,,,,
-# grid_region: electricity grid region (n=12),,,,,,
-# DIVISION: Census division (n=9),,,,,,
-# LRGSTATE: Large states (CA, FL, NY, TX) specifically indicated in 1993-2005 versions of # the Residential Energy Consumption Survey (n=4),,,
-# REGION: Census region (n=4),,,,,,
-# subregion13: Census divisions with 4 large states broken out (n=13),,,,,,
+# File: states_subregions.csv
+# Title: State codes-names-groupings mappings
+# Units: NA
+# Source:  None (mapping of state groupings found in various datasets used in GCAM-USA data processing)
+# Description: Mapping between state codes, state names, and state groupings found in various inventories relevant for GCAM-USA
+# grid_region: electricity grid region (n=12)
+# DIVISION: Census division (n=9)
+# LRGSTATE: Large states (CA, FL, NY, TX) specifically indicated in 1993-2005 versions of # the Residential Energy Consumption Survey (n=4)
+# REGION: Census region (n=4)
+# subregion13: Census divisions with 4 large states broken out (n=13)
 # DIVISION2009: Revised census divisions in 2009 (n=10) Breaks up the Mountain division into Northern (CO, ID, MT, UT, WY) and Southern components (AZ, NM, NV)
-# subregion9: named census divisions (n=9),,,,,,
-# subregion4: named census regions (n=4),,,,,,
-# REPORTABLE_DOMAIN: most resolved state groupings in 2009 Residential Energy Consumption Survey (n=27),,,,,,
-# subregion27: named reportable domains (n=27),,,,,,
-# Column types: ccciiicicciccic,,,,,,
-# ----------,,,,,,
-state,state_name,subregion9,,,,
-SL,Seoul,Seoul,,,,
-BS,Busan,Busan,,,,
-DG,Daegu,Daegu,,,,
-IC,Incheon,Incheon,,,,
-GJ,Gwangju,Gwangju,,,,
-DJ,Daejeon,Daejeon,,,,
-UL,Ulsan,Ulsan,,,,
-SJ,Sejong,Sejong,,,,
-GG,Gyeonggi,Gyeonggi,,,,
-GW,Gangwon,Gangwon,,,,
-CB,Chungbuk,Chungbuk,,,,
-CN,Chungnam,Chungnam,,,,
-JB,Jeonbuk,Jeonbuk,,,,
-JN,Jeonnam,Jeonnam,,,,
-GB,Gyeongbuk,Gyeongbuk,,,,
-GN,Gyeongnam,Gyeongnam,,,,
-JJ,Jeju,Jeju,,,,
+# subregion9: named census divisions (n=9)
+# subregion4: named census regions (n=4)
+# REPORTABLE_DOMAIN: most resolved state groupings in 2009 Residential Energy Consumption Survey (n=27)
+# subregion27: named reportable domains (n=27)
+# Column types: ccciiicicciccic
+# ----------
+state,state_name,subregion9
+SL,Seoul,Seoul
+BS,Busan,Busan
+DG,Daegu,Daegu
+IC,Incheon,Incheon
+GJ,Gwangju,Gwangju
+DJ,Daejeon,Daejeon
+UL,Ulsan,Ulsan
+SJ,Sejong,Sejong
+GG,Gyeonggi,Gyeonggi
+GW,Gangwon,Gangwon
+CB,Chungbuk,Chungbuk
+CN,Chungnam,Chungnam
+JB,Jeonbuk,Jeonbuk
+JN,Jeonnam,Jeonnam
+GB,Gyeongbuk,Gyeongbuk
+GN,Gyeongnam,Gyeongnam
+JJ,Jeju,Jeju
