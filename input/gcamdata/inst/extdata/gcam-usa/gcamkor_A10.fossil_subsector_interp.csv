@@ -1,0 +1,11 @@
+# File: gcamkor_A10.fossil_subsector_interp.csv
+# Title: Korea national fossil production subsector interp assumptions
+# Units: unitless
+# Source: GCAM-USA 9.1 A10.fossil_subsector_interp.csv; GCAM-Korea single production aggregation assumption
+# Description: Replace Alaska and Lower48 with a single Korea production subsector per fossil fuel; retain original parameter values.
+# Column types: cccccc
+# ----------
+supplysector,subsector,apply.to,from.year,to.year,interpolation.function
+coal production,Korea coal production,share-weight,final-calibration-year,end-year,fixed
+crude oil production,Korea crude oil production,share-weight,final-calibration-year,end-year,fixed
+natural gas production,Korea natural gas production,share-weight,final-calibration-year,end-year,fixed

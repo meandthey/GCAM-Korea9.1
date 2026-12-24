@@ -1,40 +1,27 @@
 # Copyright 2019 Battelle Memorial Institute; see the LICENSE file.
+# GCAM-Korea adaptation of GCAM 9.1 zgcamusa_L211.resources_fossil.R.
+# Legacy output names intentionally retained for the downstream XML module.
+# Provisional assumptions: uniform national benchmark price; single Korea
+# aggregation subsector per fuel; existing technology/capital parameters.
+# Remove the original USA chunk from R/ before enabling this module.
 
-#' module_gcamusa_L211.resources_fossil_USA
-#'
-#' GCAM-USA fossil resource market information, prices, TechChange parameters, and supply curves.
-#'
-#' @param command API command to execute
-#' @param ... other optional parameters, depending on command
-#' @return Depends on \code{command}: either a vector of required inputs,
-#' a vector of output names, or (if \code{command} is "MAKE") all
-#' the generated outputs: \code{L210.DeleteRenewRsrc_USArsrc}, \code{L210.DeleteUnlimitRsrc_USArsrc}, \code{L210.RenewRsrc_USA},
-#' \code{L210.UnlimitRsrc_USA}, \code{L210.UnlimitRsrcPrice_USA}, \code{L210.SmthRenewRsrcTechChange_USA}, \code{L210.SmthRenewRsrcTechChange_offshore_wind_USA},
-#' \code{L210.SmthRenewRsrcCurves_wind_USA}, \code{L210.SmthRenewRsrcCurves_offshore_wind_USA}, \code{L210.GrdRenewRsrcCurves_geo_USA}, \code{L210.GrdRenewRsrcMax_geo_USA},
-#' \code{L210.SmthRenewRsrcCurvesGdpElast_roofPV_USA}, \code{L210.DeleteUnlimitRsrc_USAlimestone},
-#' \code{L210.UnlimitRsrc_limestone_USA}, \code{L210.UnlimitRsrcPrice_limestone_USA}, \code{L210.ResTechShrwt_USA},
-#' \code{L211.ResReserveTechInvestmentInput_USA}, \code{L211.ResTechCoef_USA}, \code{L211.DeleteRsrc_fos_USA}. The corresponding file in the
-#' original data system was \code{L210.resources_USA.R} (gcam-usa level2).
-#' @details GCAM-USA fossil resource market information, prices, TechChange parameters, and supply curves.
+#' module_gcamkorea_L211.resources_fossil
+#' Construct fossil resource market, prices, production and technology tables.
+#' @param command API command
+#' @param ... input data
+#' @return Declared input/output names or 27 GCAM level-2 tables.
 #' @importFrom assertthat assert_that
 #' @importFrom dplyr anti_join filter if_else group_by lag mutate select summarise bind_rows
-#' @author YO Jan 2023
-
-module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
+module_gcamkorea_L211.resources_fossil <- function(command, ...) {
   if(command == driver.DECLARE_INPUTS) {
     return(c(FILE = "gcam-usa/A10.fossil_prod_sector",
-             FILE = "gcam-usa/A10.fossil_subsector_interp",
-             FILE = "gcam-usa/A10.fossil_subsector_logit",
+             FILE = "gcam-usa/gcamkor_A10.fossil_subsector_interp",
+             FILE = "gcam-usa/gcamkor_A10.fossil_subsector_logit",
              FILE = "gcam-usa/A10.sector_states",
              FILE = "emissions/A_PrimaryFuelCCoef",
              FILE = "energy/A10.TechChange",
              FILE = "gcam-usa/A10.subsector_interp_states",
-             FILE = "gcam-usa/EIA_gas_market_wellhead_price_states",
-             FILE = "gcam-usa/EIA_NG_prod_mapping_wellhead_price",
-             FILE = "gcam-usa/EIA_oil_first_purchase_price_states",
-             FILE = "gcam-usa/EIA_oil_first_purchase_price_states_mapping",
-             FILE = "gcam-usa/EIA_coal_open_market_price_states",
-             FILE = "gcam-usa/EIA_coal_open_market_price_states_mapping",
+
              FILE = "gcam-usa/A21.globalrsrctech_coef_USA",
              FILE = "gcam-usa/states_subregions",
              FILE = "gcam-usa/A10.ResSubresourceProdLifetime_USA",
@@ -88,20 +75,14 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
 
     # Load required inputs
     A10.fossil_prod_sector <- get_data(all_data, "gcam-usa/A10.fossil_prod_sector", strip_attributes = TRUE)
-    A10.fossil_subsector_logit <- get_data(all_data, "gcam-usa/A10.fossil_subsector_logit", strip_attributes = TRUE)
-    A10.fossil_subsector_interp <- get_data(all_data, "gcam-usa/A10.fossil_subsector_interp", strip_attributes = TRUE)
+    A10.fossil_subsector_logit <- get_data(all_data, "gcam-usa/gcamkor_A10.fossil_subsector_logit", strip_attributes = TRUE)
+    A10.fossil_subsector_interp <- get_data(all_data, "gcam-usa/gcamkor_A10.fossil_subsector_interp", strip_attributes = TRUE)
     A10.sector_states <- get_data(all_data, "gcam-usa/A10.sector_states", strip_attributes = TRUE)
     A_PrimaryFuelCCoef <- get_data(all_data, "emissions/A_PrimaryFuelCCoef", strip_attributes = TRUE)
     A10.TechChange <- get_data(all_data, "energy/A10.TechChange", strip_attributes = TRUE)
     A10.subsector_interp_states <- get_data(all_data, "gcam-usa/A10.subsector_interp_states", strip_attributes = TRUE)
-    EIA_gas_market_wellhead_price_states <- get_data(all_data, "gcam-usa/EIA_gas_market_wellhead_price_states", strip_attributes = TRUE)
-    EIA_NG_prod_mapping_wellhead_price <- get_data(all_data, "gcam-usa/EIA_NG_prod_mapping_wellhead_price", strip_attributes = TRUE)
-    EIA_oil_first_purchase_price_states <- get_data(all_data, "gcam-usa/EIA_oil_first_purchase_price_states", strip_attributes = TRUE)
-    EIA_oil_first_purchase_price_states_mapping <- get_data(all_data, "gcam-usa/EIA_oil_first_purchase_price_states_mapping", strip_attributes = TRUE)
-    EIA_coal_open_market_price_states <- get_data(all_data, "gcam-usa/EIA_coal_open_market_price_states", strip_attributes = TRUE)
-    EIA_coal_open_market_price_states_mapping <- get_data(all_data, "gcam-usa/EIA_coal_open_market_price_states_mapping", strip_attributes = TRUE)
-    A21.globalrsrctech_coef_USA <- get_data(all_data, "gcam-usa/A21.globalrsrctech_coef_USA")
-    states_subregions <- get_data(all_data, "gcam-usa/states_subregions")
+    A21.globalrsrctech_coef_USA <- get_data(all_data, "gcam-usa/A21.globalrsrctech_coef_USA", strip_attributes = TRUE)
+    states_subregions <- get_data(all_data, "gcam-usa/states_subregions", strip_attributes = TRUE)
     L111.ResCurves_EJ_R_Ffos_USA <- get_data(all_data, "L111.ResCurves_EJ_R_Ffos_USA", strip_attributes = TRUE)
     L111.Prod_EJ_R_F_Yh_USA <- get_data(all_data, "L111.Prod_EJ_R_F_Yh_USA", strip_attributes = TRUE)
     L210.RsrcPrice <- get_data(all_data, "L210.RsrcPrice", strip_attributes = TRUE)
@@ -113,6 +94,47 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
     L210.ResTechShrwt <- get_data(all_data, "L210.ResTechShrwt", strip_attributes = TRUE)
     L211.ReserveCalReserve <- get_data(all_data, "L211.ReserveCalReserve", strip_attributes = TRUE)
 
+    # ---- Validate Korea configuration and L111 inputs ---------------------
+    if (!exists("gcamkorea.KOR_REGION", inherits = TRUE) ||
+        !identical(gcamkorea.KOR_REGION, "South Korea")) {
+      stop("Set gcamkorea.KOR_REGION <- 'South Korea' in constants.R.", call. = FALSE)
+    }
+    if (!all(c("state", "grid_region") %in% names(states_subregions))) {
+      stop("states_subregions requires state and grid_region columns.", call. = FALSE)
+    }
+    provinces <- as.character(states_subregions$state)
+    stopifnot(length(provinces) == 17L, !anyNA(provinces),
+              all(nzchar(provinces)), !anyDuplicated(provinces),
+              !anyNA(states_subregions$grid_region),
+              length(unique(states_subregions$grid_region)) == 1L,
+              !gcamkorea.KOR_REGION %in% provinces)
+    for (x in list(L111.Prod_EJ_R_F_Yh_USA, L111.ResCurves_EJ_R_Ffos_USA,
+                   L211.ReserveCalReserve)) {
+      stopifnot(nrow(x) > 0L, !anyNA(x), all(x$region %in% provinces))
+    }
+    stopifnot(all(is.finite(L111.Prod_EJ_R_F_Yh_USA$value)),
+              all(L111.Prod_EJ_R_F_Yh_USA$value >= 0),
+              all(is.finite(L211.ReserveCalReserve$value)),
+              all(L211.ReserveCalReserve$value >= 0),
+              all(is.finite(L111.ResCurves_EJ_R_Ffos_USA$available)),
+              all(L111.ResCurves_EJ_R_Ffos_USA$available >= 0),
+              all(is.finite(L111.ResCurves_EJ_R_Ffos_USA$extractioncost)),
+              all(L111.ResCurves_EJ_R_Ffos_USA$extractioncost > 0))
+    keys <- c("region", "resource", "reserve.subresource")
+    stopifnot(!anyDuplicated(L111.Prod_EJ_R_F_Yh_USA[c(keys, "year")]),
+              !anyDuplicated(L211.ReserveCalReserve[c(keys, "year")]),
+              !anyDuplicated(L111.ResCurves_EJ_R_Ffos_USA[c(keys, "grade")]))
+    p_keys <- distinct(L111.Prod_EJ_R_F_Yh_USA, region, resource, reserve.subresource)
+    c_keys <- distinct(L111.ResCurves_EJ_R_Ffos_USA, region, resource, reserve.subresource)
+    stopifnot(nrow(anti_join(p_keys, c_keys, by = keys)) == 0L,
+              nrow(anti_join(c_keys, p_keys, by = keys)) == 0L)
+
+    # Validate both single national production subsector input tables.
+    expected <- c("coal production", "crude oil production", "natural gas production")
+    for (x in list(A10.fossil_subsector_interp, A10.fossil_subsector_logit)) {
+      stopifnot(nrow(x) == 3L, setequal(x$supplysector, expected),
+                all(x$subsector == paste("Korea", x$supplysector)))
+    }
 
     # ===================================================
     # Perform computations
@@ -122,7 +144,7 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
 
     # Structure for "natural gas production", "crude oil production", and "coal production" supply sectors
     A10.fossil_prod_sector %>%
-      mutate(region = gcam.USA_REGION,
+      mutate(region = gcamkorea.KOR_REGION,
              logit.year.fillout = min(MODEL_BASE_YEARS)) %>%
       select(LEVEL2_DATA_NAMES[["Supplysector"]],logit.type) -> L211.Supplysector_FFprod
 
@@ -134,107 +156,25 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
              price.unit = "1975$/GJ",
              market = region) -> L211.Rsrc_F_USA
 
+    # L211.RsrcPrice_F_USA: use Global GCAM's Korea benchmark price
+    # for every producing province (price scalar = 1).
+    # These are not measured Korean provincial wellhead/mine prices.
+    KOR_resource_prices <- L210.RsrcPrice %>%
+      filter(region == gcamkorea.KOR_REGION,
+             year %in% MODEL_BASE_YEARS,
+             resource %in% c("coal", "crude oil", "natural gas")) %>%
+      select(year, resource, price)
+    stopifnot(!anyDuplicated(KOR_resource_prices[c("resource", "year")]),
+              !anyNA(KOR_resource_prices),
+              all(is.finite(KOR_resource_prices$price)),
+              all(KOR_resource_prices$price > 0))
 
-    # L211.RsrcPrice_F_USA
-    # scale the current region USA price to states
-    # scalars are based on the ratio between states' and US' historical wellhead production prices in EIA
-    # for missing years, use historical average
-
-    # 1) clean up region mapping
-    # natural gas
-    EIA_gas_market_wellhead_price_states_raw <- EIA_gas_market_wellhead_price_states %>%
-      tidyr::gather(category, value, -Date) %>%
-      rename(year = Date) %>%
-      filter(year %in% HISTORICAL_YEARS) %>%
-      left_join_error_no_match(EIA_NG_prod_mapping_wellhead_price, by = "category") %>%
-      filter(state != "other") %>%
-      select(-category) %>%
-      mutate(resource = "natural gas")
-
-    # crude oil
-    EIA_oil_first_purchase_price_states_raw <- EIA_oil_first_purchase_price_states %>%
-      tidyr::gather(category, value, -Date) %>%
-      rename(year = Date) %>%
-      filter(year %in% HISTORICAL_YEARS) %>%
-      left_join_error_no_match(EIA_oil_first_purchase_price_states_mapping, by = "category") %>%
-      filter(state != "other") %>%
-      select(-category) %>%
-      mutate(resource = "crude oil")
-
-    # coal
-    EIA_coal_open_market_price_raw <- EIA_coal_open_market_price_states %>%
-      select(-units, -`source key`) %>%
-      mutate(description = gsub("Open market : ", "", description)) %>%
-      tidyr::gather(year, value, -description) %>%
-      mutate(year = as.integer(year))
-
-    # fill in missing values for states
-    # for states without data (W = Data withheld to prevent disclosure), use regional prices instead
-    # for regions without data use national values (this is for Alaska)
-    EIA_coal_open_market_price_US <- EIA_coal_open_market_price_raw %>%
-      filter(description == "United States") %>%
-      select(year, value.us = value)
-
-    # obtain regional values after filling in national values to Pacific NAs
-    EIA_coal_open_market_price_region <- EIA_coal_open_market_price_raw %>%
-      filter(description %in% unique(EIA_coal_open_market_price_states_mapping$region)) %>%
-      left_join_error_no_match(EIA_coal_open_market_price_US, by = "year") %>%
-      mutate(value.region = if_else(grepl("--|W", value), value.us, value)) %>%
-      select(description, year, value.region)
-
-    # obtain state prices after filling in regional values to NA states
-    EIA_coal_open_market_price_states_raw <- EIA_coal_open_market_price_raw %>%
-      filter(!description %in% unique(EIA_coal_open_market_price_states_mapping$region)) %>%
-      # add state to region mapping
-      left_join_error_no_match(EIA_coal_open_market_price_states_mapping, by = "description") %>%
-      # map the corresponding regions
-      left_join_error_no_match(EIA_coal_open_market_price_region, by = c("region" = "description", "year")) %>%
-      # fill in missing values with regional prices
-      mutate(value = if_else(grepl("--|W", value), value.region, value)) %>%
-      select(year, value, state) %>%
-      # add back US to calculate scalars in the next step
-      bind_rows(EIA_coal_open_market_price_US %>% mutate(state = gcam.USA_REGION) %>% rename(value = value.us)) %>%
-      # finally add the resource name
-      mutate(resource = "coal", value = as.numeric(value))
-
-    # combine
-    EIA_fossil_production_price_raw <- bind_rows(EIA_gas_market_wellhead_price_states_raw,
-                                                 EIA_oil_first_purchase_price_states_raw,
-                                                 EIA_coal_open_market_price_states_raw)
-
-    # 2) develop state-to-US scalars
-    EIA_fossil_production_price_states_scalars <- EIA_fossil_production_price_raw %>%
-      filter(state != gcam.USA_REGION) %>%
-      left_join(EIA_fossil_production_price_raw %>%
-                  filter(state == gcam.USA_REGION) %>%
-                  select(resource, year, value_usa = value),
-                by = c("year", "resource")) %>%
-      mutate(scalars = value / value_usa) %>%
-      group_by(state) %>%
-      # becuase different states have different years available, the late available year is no later
-      # than 2010, here just use the historical average scalar
-      mutate(scalar_average = mean(scalars, na.rm = TRUE)) %>%
-      ungroup() %>%
-      # for states no value available for any historcal year, just use the USA value (scalar = 1)
-      # this is only for the case of Nevada
-      mutate(scalar_average = if_else(is.na(scalar_average), 1, scalar_average)) %>%
-      select(state, resource, scalar = scalar_average) %>%
-      distinct()
-
-    # scale state-level calibrated prices based on historical wellhead prices relative to USA
     L111.Prod_EJ_R_F_Yh_USA %>%
       filter(year %in% MODEL_BASE_YEARS) %>%
       select(region, resource, year) %>%
       distinct() %>%
-      left_join_error_no_match(L210.RsrcPrice %>%
-                                 filter(region == gcam.USA_REGION) %>%
-                                 select(year, resource, price), by = c("resource", "year")) %>%
-      # use left_join because Idaho has historical productions but no wellhead price info available
-      left_join(EIA_fossil_production_price_states_scalars, by = c("region" = "state", "resource")) %>%
-      # replace NA scalars as 1 (using USA value)
-      replace_na(list("scalar" = 1)) %>%
-      mutate(price = price * scalar ) %>%
-      select(-scalar) -> L211.RsrcPrice_F_USA
+      left_join_error_no_match(KOR_resource_prices,
+                               by = c("resource", "year")) -> L211.RsrcPrice_F_USA
 
     # L211.RsrcTechChange_USA: resource technological change
     L111.Prod_EJ_R_F_Yh_USA %>%
@@ -268,7 +208,6 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       rename(cal.production = value) %>%
       select(region, resource, reserve.subresource, year, cal.production) -> L211.RsrcCalProd_USA
 
-
     # Part 2: Create state regional fossil fuel sectors which aggregate resource types.
     # -------------------------------------------------------------------------------------------
     # 1) reserve.subresource lifetime - follow national assumption
@@ -296,9 +235,10 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       # was updated to calibrate price adders more appropriately in these scenarios, ensuring unconventional oil is only
       # produced once conventional resources are exhausted (excluding future tech change and natural gas effects).
       left_join(L210.SubresourcePriceAdder %>%
-                                 filter(region == gcam.USA_REGION) %>%
-                                 select(subresource, year, price.adder),
-                               by = c("type" = "subresource")) %>%
+                                 filter(region == gcamkorea.KOR_REGION) %>%
+                                 select(resource, subresource, year, price.adder),
+                               by = c("resource", "type" = "subresource"),
+                               relationship = "many-to-many") %>%
       na.omit() %>%
       select(-type) -> L211.SubresourcePriceAdder_USA
 
@@ -308,14 +248,17 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       select(region, resource, reserve.subresource, year, cal.reserve) ->
       L211.ReserveCalReserve_USA
 
-    # we want to read zero cal reserve for speculative subresource so that GCAM will
-    # back calculate price adders to ensure they do not get produced until non-speculative
-    # resources are consumed (absent un-even tech change)
+    # Keep L111-calculated reserves. If a future-only speculative or heavy
+    # oil category lacks a calibration record, add a zero only when historical
+    # production is zero (avoids duplicate or conflicting calibration keys).
     L211.RsrcCalProd_USA %>%
-      filter(grepl('(speculative|unconventional heavy)', reserve.subresource)) %>%
-      rename(cal.reserve = cal.production) %>%
-      bind_rows(L211.ReserveCalReserve_USA, .) ->
-      L211.ReserveCalReserve_USA
+      filter(grepl('(speculative|unconventional heavy)', reserve.subresource),
+             cal.production == 0) %>%
+      select(region, resource, reserve.subresource, year,
+             cal.reserve = cal.production) %>%
+      anti_join(L211.ReserveCalReserve_USA,
+                by = c("region", "resource", "reserve.subresource", "year")) %>%
+      bind_rows(L211.ReserveCalReserve_USA, .) -> L211.ReserveCalReserve_USA
 
     # some error checking to ensure we didn't accidentally strand some reserve by assumption
     L211.ReserveCalReserve_USA %>%
@@ -346,9 +289,9 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       ) %>%
       # use left_join because number of rows will be changes (copy to all years)
       left_join(L210.ResReserveTechLifetime %>%
-                  filter(region == gcam.USA_REGION) %>%
-                  select(reserve.subresource, year, lifetime),
-                by = c("type" = "reserve.subresource"),
+                  filter(region == gcamkorea.KOR_REGION) %>%
+                  select(resource, reserve.subresource, year, lifetime),
+                by = c("resource", "type" = "reserve.subresource"),
                 relationship = "many-to-many") %>%
       mutate(resource.reserve.technology = reserve.subresource) %>%
       select(names(L210.ResReserveTechLifetime)) -> L211.ResReserveTechLifetime_USA
@@ -365,9 +308,9 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
         reserve.subresource == "onshore unconventional heavy oil" ~ "unconventional oil")
       ) %>%
       left_join(L210.ResReserveTechDeclinePhase %>%
-                  filter(region == gcam.USA_REGION) %>%
-                  select(reserve.subresource, year, decline.phase.percent),
-                by = c("type" = "reserve.subresource"),
+                  filter(region == gcamkorea.KOR_REGION) %>%
+                  select(resource, reserve.subresource, year, decline.phase.percent),
+                by = c("resource", "type" = "reserve.subresource"),
                 relationship = "many-to-many") %>%
       mutate(resource.reserve.technology = reserve.subresource) %>%
       select(names(L210.ResReserveTechDeclinePhase)) -> L211.ResReserveTechDeclinePhase_USA
@@ -384,9 +327,9 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
         reserve.subresource == "onshore unconventional heavy oil" ~ "unconventional oil")
       ) %>%
       left_join(L210.ResReserveTechProfitShutdown %>%
-                  filter(region == gcam.USA_REGION) %>%
-                  select(reserve.subresource, year, median.shutdown.point, profit.shutdown.steepness),
-                by = c("type" = "reserve.subresource"),
+                  filter(region == gcamkorea.KOR_REGION) %>%
+                  select(resource, reserve.subresource, year, median.shutdown.point, profit.shutdown.steepness),
+                by = c("resource", "type" = "reserve.subresource"),
                 relationship = "many-to-many") %>%
       mutate(resource.reserve.technology = reserve.subresource) %>%
       select(names(L210.ResReserveTechProfitShutdown)) -> L211.ResReserveTechProfitShutdown_USA
@@ -416,9 +359,9 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
         reserve.subresource == "onshore unconventional heavy oil" ~ "unconventional oil")
       ) %>%
       left_join(L210.ResTechShrwt %>%
-                  filter(region == gcam.USA_REGION) %>%
-                  select(subresource, year, share.weight),
-                by = c("type" = "subresource"),
+                  filter(region == gcamkorea.KOR_REGION) %>%
+                  select(resource, subresource, year, share.weight),
+                by = c("resource", "type" = "subresource"),
                 relationship = "many-to-many") %>%
       mutate(resource.reserve.technology = reserve.subresource) %>%
       select(region, resource, reserve.subresource, resource.reserve.technology, year, share.weight) -> L211.ResReserveTechShrwt_fossil_USA
@@ -441,7 +384,7 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       bind_rows(L211.Sector) %>%
       select(LEVEL2_DATA_NAMES[["Supplysector"]],logit.type) -> L211.Sector_prod_USA
 
-    # Add USA & state natural gas production sectors to CO2 Coefs, format for output
+    # Add national and province fossil production sectors to CO2 coefficients
     L211.Sector_prod_USA %>%
       select(region, supplysector) %>%
       distinct() %>%
@@ -515,7 +458,7 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       ungroup() -> L211.fossil_prod_state_Yh_EJ
 
     A10.fossil_subsector_interp %>%
-      mutate(region = gcam.USA_REGION) -> L211.TFFSubsInterp_USA
+      mutate(region = gcamkorea.KOR_REGION) -> L211.TFFSubsInterp_USA
 
     # "L211.TFFSubsInterp: The interpolation rule for the regions in the traded natural gas sector."
     L211.SubsInterpRule_States %>%
@@ -524,7 +467,7 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
 
     # L211.TFFSubsectorLogit: The subsector logits for the regions in the traded natural gas sector.
     A10.fossil_subsector_logit %>%
-      mutate(region = gcam.USA_REGION,
+      mutate(region = gcamkorea.KOR_REGION,
              logit.year.fillout = min(MODEL_BASE_YEARS))-> L211.TFFSubsectorLogit
 
     # "L211.TFFTech: create the tech to simply pass through state production"
@@ -532,10 +475,9 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       filter(year %in% MODEL_BASE_YEARS) %>%
       mutate(market.name = region,
              minicam.energy.input = paste0(resource, " production"),
-             region = gcam.USA_REGION,
+             region = gcamkorea.KOR_REGION,
              supplysector = minicam.energy.input,
-             subsector = if_else(market.name == "AK", paste(market.name, supplysector),
-                                paste("Lower48", supplysector)),
+             subsector = paste("Korea", supplysector),
              technology = paste(market.name, supplysector)) -> L211.TFFTech
 
     L211.TFFTech %>%
@@ -546,8 +488,7 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       select(LEVEL2_DATA_NAMES[["Production"]]) -> L211.TFFTechProduction
 
     # use production share as the share.weight for subsector and technology
-    # subsector share will split AK vs. lower 48 markets
-    # tech share will split state production within lower 48
+    # One Korea subsector per fuel; technology share splits province production.
     # YZ 2024.03.05 do not need to use production shares as the shareweights,
     # because GCAM automatically calibrates historical shareweights.
     L211.TFFTechProduction_subsector_share <- L211.TFFTechProduction %>%
@@ -577,7 +518,6 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
              tech.share.weight = if_else(tech.share==0,0,1)) %>%
       select(LEVEL2_DATA_NAMES[["Production"]])
 
-
     L211.TFFTech %>%
       mutate(coefficient = 1) %>%
       select(LEVEL2_DATA_NAMES[["TechCoef"]]) %>%
@@ -585,7 +525,6 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       distinct() %>%
       repeat_add_columns(tibble("year" = MODEL_YEARS)) %>%
       select(LEVEL2_DATA_NAMES[["TechCoef"]]) -> L211.TFFTechCoef
-
 
     # fix share-weight as the calibrated base-year value
     L211.TFFTechProduction_USA %>%
@@ -596,255 +535,166 @@ module_gcamusa_L211.resources_fossil_USA <- function(command, ...) {
       select(LEVEL2_DATA_NAMES[["TechInterp"]]) %>%
       distinct()->L211.TFFTechShrwtInterp
 
-    # Part 5: Add gas and unconventional oil upscaling inputs to onshore unconventional heavy oil
-    # (this is a category of unconventional oil that matches the unconventional
-    # oil in GCAM-32, which has no historical production in the USA. It represents
-    # possible future oil sources such as oil shale/ kerogen which is similarly energy
-    # intensive as Canadian oil sands)
-    # -------------------------------------------------------------------------------------------
-
-    # get vector of states that have unconventional heavy oil potential
-    unconv_heavy_oil_states <- L111.ResCurves_EJ_R_Ffos_USA %>%
+    # Part 5: unconventional heavy oil technology coefficients.
+    # Current Korea L111 has no such resource; return a typed zero-row table
+    # rather than accidentally generating NA province rows via full_join.
+    unconv_heavy_oil_provinces <- L111.ResCurves_EJ_R_Ffos_USA %>%
       filter(reserve.subresource == "onshore unconventional heavy oil") %>%
-      pull(region) %>%
-      unique()
+      pull(region) %>% unique()
 
-    # apply exogenous coefficients across these states, matching the
-    # wholesale gas input with each state's grid region
-    A21.globalrsrctech_coef_USA %>%
-      gather_years(value_col = "coefficient") %>%
-      complete(nesting(resource, reserve.subresource, resource.reserve.technology, minicam.energy.input), year = c(year, HISTORICAL_YEARS, MODEL_FUTURE_YEARS)) %>%
-      arrange(resource, year) %>%
-      group_by(resource, reserve.subresource, resource.reserve.technology, minicam.energy.input) %>%
-      mutate(coefficient = approx_fun(year, coefficient, rule = 1)) %>%
-      ungroup() %>%
-      filter(year %in% MODEL_YEARS) %>%
-      repeat_add_columns(tibble(region = unconv_heavy_oil_states)) %>%
-      rename(coefficient = value) %>%
-      left_join_error_no_match(states_subregions, by = c("region" = "state")) %>%
-      mutate(market.name = if_else(minicam.energy.input %in% gcamusa.REGIONAL_FUEL_MARKETS,
-                                   grid_region, region)) %>%
-      select(LEVEL2_DATA_NAMES[["ResReserveTechCoefMkt"]]) ->
-      L211.ResTechCoef_USA
+    if (!length(unconv_heavy_oil_provinces)) {
+      L211.ResTechCoef_USA <- tibble(
+        region = character(), resource = character(),
+        reserve.subresource = character(), resource.reserve.technology = character(),
+        year = integer(), minicam.energy.input = character(),
+        coefficient = numeric(), market.name = character()) %>%
+        select(LEVEL2_DATA_NAMES[["ResReserveTechCoefMkt"]])
+    } else {
+      A21.globalrsrctech_coef_USA %>%
+        gather_years(value_col = "coefficient") %>%
+        complete(nesting(resource, reserve.subresource, resource.reserve.technology,
+                         minicam.energy.input),
+                 year = c(year, HISTORICAL_YEARS, MODEL_FUTURE_YEARS)) %>%
+        arrange(resource, year) %>%
+        group_by(resource, reserve.subresource, resource.reserve.technology,
+                 minicam.energy.input) %>%
+        mutate(coefficient = approx_fun(year, coefficient, rule = 1)) %>%
+        ungroup() %>%
+        filter(year %in% MODEL_YEARS) %>%
+        repeat_add_columns(tibble(region = unconv_heavy_oil_provinces)) %>%
+        left_join_error_no_match(select(states_subregions, state, grid_region),
+                                 by = c("region" = "state")) %>%
+        mutate(market.name = if_else(minicam.energy.input %in% gcamusa.REGIONAL_FUEL_MARKETS,
+                                     grid_region, region)) %>%
+        select(LEVEL2_DATA_NAMES[["ResReserveTechCoefMkt"]]) -> L211.ResTechCoef_USA
+    }
 
-    # Delete USA fossil subresource
-    L211.DeleteRsrc_fos_USA <- tibble(region = gcam.USA_REGION, resource = unique(L211.Rsrc_F_USA$resource))
+    # Delete existing South Korea fossil subresources
+    L211.DeleteRsrc_fos_USA <- tibble(region = gcamkorea.KOR_REGION, resource = unique(L211.Rsrc_F_USA$resource))
 
     # ===================================================
-    # Produce outputs
+    # ---- Output aliases and validation ------------------------------------
+    L211.TechShrwt_USA <- L211.TechShrwt
+    L211.TechCoef_USA <- L211.TechCoef
+    L211.TFFTechCoef_USA <- L211.TFFTechCoef
+    L211.TFFTechShrwtInterp_USA <- L211.TFFTechShrwtInterp
 
-    L211.PrimaryCO2Coef_USA %>%
-      add_title("USA and state fossil resource production carbon Coefs") %>%
-      add_units("kg C per GJ") %>%
-      add_comments("USA and state fossil resource production carbon Coefs") %>%
-      add_precursors("emissions/A_PrimaryFuelCCoef",
-                     "L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.PrimaryCO2Coef_USA
+    # NA logit.type is an intentional default in original A10.sector_states.
+    # All other output fields should be populated (oil price adders are omitted).
+    output_names <- c(
+      "L211.PrimaryCO2Coef_USA", "L211.Rsrc_F_USA", "L211.RsrcPrice_F_USA",
+      "L211.RsrcCalProd_USA", "L211.RsrcTechChange_USA", "L211.RsrcCurves_fos_USA",
+      "L211.ResSubresourceProdLifetime_USA", "L211.SubresourcePriceAdder_USA",
+      "L211.ReserveCalReserve_USA", "L211.ResReserveTechLifetime_USA",
+      "L211.ResReserveTechDeclinePhase_USA", "L211.ResReserveTechProfitShutdown_USA",
+      "L211.ResReserveTechInvestmentInput_USA", "L211.ResReserveTechShrwt_fossil_USA",
+      "L211.Sector_prod_USA", "L211.Subsector_prod_USA", "L211.SubsShrwtFlt_USA",
+      "L211.SubsInterpRule_USA", "L211.TechShrwt_USA", "L211.TechCoef_USA",
+      "L211.TechCal_USA", "L211.TFFSubsectorLogit", "L211.TFFTechProduction_USA",
+      "L211.TFFTechCoef_USA", "L211.TFFTechShrwtInterp_USA", "L211.ResTechCoef_USA",
+      "L211.DeleteRsrc_fos_USA")
+    optional_empty <- c("L211.ResTechCoef_USA", "L211.SubresourcePriceAdder_USA",
+                        "L211.TechCal_USA")
+    for (nm in output_names) {
+      x <- get(nm)
+      stopifnot(tibble::is_tibble(x), !anyDuplicated(x),
+                all(x$region %in% c(provinces, gcamkorea.KOR_REGION)))
+      if (!nm %in% optional_empty && nrow(x) == 0L) {
+        stop("Unexpected empty output: ", nm, call. = FALSE)
+      }
+      check_cols <- setdiff(names(x), "logit.type")
+      if (anyNA(x[check_cols])) stop("Unexpected NA in ", nm, call. = FALSE)
+      if (any(vapply(x[vapply(x, is.numeric, logical(1))], function(y)
+        any(!is.finite(y)), logical(1)))) {
+        stop("Non-finite numeric output: ", nm, call. = FALSE)
+      }
+    }
+    stopifnot(!anyDuplicated(L211.ReserveCalReserve_USA[c(keys, "year")]))
+    # National pass-through production must match the L111 calibration sums.
+    expected_cal <- L111.Prod_EJ_R_F_Yh_USA %>%
+      filter(year %in% MODEL_BASE_YEARS) %>%
+      group_by(region, resource, year) %>%
+      summarise(expected = sum(value), .groups = "drop")
+    actual_cal <- L211.TFFTechProduction_USA %>%
+      mutate(resource = sub(" production$", "", supplysector),
+             region = sub(" (coal|crude oil|natural gas) production$", "", technology)) %>%
+      select(region, resource, year, actual = calOutputValue)
+    cal_check <- full_join(expected_cal, actual_cal,
+                           by = c("region", "resource", "year"))
+    stopifnot(!anyNA(cal_check),
+              all(abs(cal_check$actual - cal_check$expected) <=
+                    0.5 * 10^(-energy.DIGITS_CALOUTPUT) + 1e-9))
+    message("KOR L211: 27 output tables created; national pass-through production checked.")
 
-    L211.Rsrc_F_USA %>%
-      add_title("resource parameters") %>%
-      add_units("output unit EJ price unit 1975$ per GJ") %>%
-      add_comments("resource parameters") %>%
-      same_precursors_as("L211.PrimaryCO2Coef") ->
-      L211.Rsrc_F_USA
+    # ---- Output metadata (direct declared precursors) ----------------------
+    tag <- function(x, title, units, comment, precursors) {
+      x %>% add_title(title) %>% add_units(units) %>% add_comments(comment) %>%
+        add_precursors(precursors)
+    }
+    P <- "L111.Prod_EJ_R_F_Yh_USA"
+    C <- "L111.ResCurves_EJ_R_Ffos_USA"
+    S <- "gcam-usa/A10.sector_states"
+    F <- "gcam-usa/A10.fossil_prod_sector"
+    I <- "gcam-usa/gcamkor_A10.fossil_subsector_interp"
+    G <- "gcam-usa/gcamkor_A10.fossil_subsector_logit"
+    L <- "gcam-usa/A10.ResSubresourceProdLifetime_USA"
+    M <- "gcam-usa/states_subregions"
 
-    L211.RsrcPrice_F_USA %>%
-      add_title("add a resource price in base year") %>%
-      add_units("1975$/GJ") %>%
-      add_comments("scale USA price assumptions to each state based on EIA historical wellhead prices") %>%
-      same_precursors_as("L211.PrimaryCO2Coef") %>%
-      add_precursors("gcam-usa/EIA_gas_market_wellhead_price_states",
-                     "gcam-usa/EIA_NG_prod_mapping_wellhead_price",
-                     "gcam-usa/EIA_oil_first_purchase_price_states",
-                     "gcam-usa/EIA_oil_first_purchase_price_states_mapping",
-                     "gcam-usa/EIA_coal_open_market_price_states",
-                     "gcam-usa/EIA_coal_open_market_price_states_mapping",
-                     "L210.RsrcPrice") ->
-      L211.RsrcPrice_F_USA
-
-    L211.RsrcCalProd_USA %>%
-      add_title("subresource calibrated production") %>%
-      add_units("EJ") %>%
-      add_comments("subresource calibrated production") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.RsrcCalProd_USA
-
-    L211.RsrcTechChange_USA %>%
-      add_title("subresource tech change") %>%
-      add_units("unitless") %>%
-      add_comments("subresource tech change") %>%
-      same_precursors_as("L211.PrimaryCO2Coef") %>%
-      add_precursors("energy/A10.TechChange") ->
-      L211.RsrcTechChange_USA
-
-    L211.RsrcCurves_fos_USA %>%
-      add_title("resource curve") %>%
-      add_units("unitless") %>%
-      add_comments("resource curve") %>%
-      add_precursors("L111.ResCurves_EJ_R_Ffos_USA") ->
-      L211.RsrcCurves_fos_USA
-
-    L211.ResSubresourceProdLifetime_USA %>%
-      add_title("reserve subresource lifetime") %>%
-      add_units("years") %>%
-      add_comments("copy global assumptions") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA",
-                     "gcam-usa/A10.ResSubresourceProdLifetime_USA") ->
-      L211.ResSubresourceProdLifetime_USA
-
-    L211.SubresourcePriceAdder_USA %>%
-      add_title("reserve subresource price adder in 2100") %>%
-      add_units("zero") %>%
-      add_comments("copy global assumptions") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA",
-                     "L210.SubresourcePriceAdder") ->
-      L211.SubresourcePriceAdder_USA
-
-    L211.ReserveCalReserve_USA %>%
-      add_title("historical calculated reserve") %>%
-      add_units("EJ") %>%
-      add_comments("follow the same method in L210.resources") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA",
-                     "L211.ReserveCalReserve") ->
-      L211.ReserveCalReserve_USA
-
-    L211.ResReserveTechLifetime_USA %>%
-      add_title("reserve subresource technology lifetime") %>%
-      add_units("years") %>%
-      add_comments("copy global assumptions") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA",
-                     "L210.ResReserveTechLifetime") ->
-      L211.ResReserveTechLifetime_USA
-
-    L211.ResReserveTechDeclinePhase_USA %>%
-      add_title("reserve resource technology decline phase percent") %>%
-      add_units("years") %>%
-      add_comments("copy global assumptions") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA",
-                     "L210.ResReserveTechDeclinePhase") ->
-      L211.ResReserveTechDeclinePhase_USA
-
-    L211.ResReserveTechProfitShutdown_USA %>%
-      add_title("reserve resource technology profit shutdown parameters") %>%
-      add_units("years") %>%
-      add_comments("copy global assumptions") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA",
-                     "L210.ResReserveTechProfitShutdown") ->
-      L211.ResReserveTechProfitShutdown_USA
-
-    L211.ResReserveTechInvestmentInput_USA %>%
-      add_title("Non-energy input to keep track of resource curve investment cost") %>%
-      add_units("NA") %>%
-      add_comments("A resource reserve tech needs an input to keep track of the resource") %>%
-      add_comments("curves cost that was used when the tech was invested.  It will be") %>%
-      add_comments("for calculating shutdown deciders but also, this input will track") %>%
-      add_comments("capital demands so those parameters are also read in") %>%
-      same_attributes_as(L211.ResSubresourceProdLifetime_USA) ->
-      L211.ResReserveTechInvestmentInput_USA
-
-    L211.ResReserveTechShrwt_fossil_USA %>%
-      add_title("reserve resource technology shareweight") %>%
-      add_units("years") %>%
-      add_comments("copy global assumptions") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA",
-                     "L210.ResTechShrwt") ->
-      L211.ResReserveTechShrwt_fossil_USA
-
-    L211.Sector_prod_USA %>%
-      add_title("supplysector logit table") %>%
-      add_units("unitless") %>%
-      add_comments("supplysector logit table") %>%
-      add_precursors("gcam-usa/A10.fossil_prod_sector",
-                     "gcam-usa/A10.sector_states",
-                     "L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.Sector_prod_USA
-
-    L211.Subsector_prod_USA %>%
-      add_title("subresource logit table") %>%
-      add_units("unitless") %>%
-      add_comments("subresource logit table") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.Subsector_prod_USA
-
-    L211.SubsShrwtFlt_USA %>%
-      add_title("subsector shareweight table") %>%
-      add_units("unitless") %>%
-      add_comments("subsector shareweight table") %>%
-      same_precursors_as("L211.Subsector_prod_USA") ->
-      L211.SubsShrwtFlt_USA
-
-    L211.SubsInterpRule_USA %>%
-      add_title("subsector interpolation rule") %>%
-      add_units("unitless") %>%
-      add_comments("subsector interpolation rule") %>%
-      same_precursors_as("L211.Subsector_prod_USA") %>%
-      add_precursors("gcam-usa/A10.subsector_interp_states","gcam-usa/A10.fossil_subsector_interp") ->
-      L211.SubsInterpRule_USA
-
-    L211.TechShrwt %>%
-      add_title("global technology database technology shareweight") %>%
-      add_units("unitless") %>%
-      add_comments("global technology database technology shareweight") %>%
-      same_precursors_as("L211.Subsector_prod_USA") ->
-      L211.TechShrwt_USA
-
-    L211.TechCoef %>%
-      add_title("global technology database technology coefficient") %>%
-      add_units("unitless") %>%
-      add_comments("global technology database technology coefficient") %>%
-      same_precursors_as("L211.Subsector_prod_USA") ->
-      L211.TechCoef_USA
-
-    L211.TechCal_USA %>%
-      add_title("natural gas resource technology calibration") %>%
-      add_units("EJ") %>%
-      add_comments("natural gas resource technology calibration") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.TechCal_USA
-
-    L211.TFFSubsectorLogit %>%
-      add_title("create subsector logit for national pass-through natural gas production") %>%
-      add_units("unitless") %>%
-      add_comments("create subsector logit for national pass-through natural gas production") %>%
-      add_precursors("gcam-usa/A10.fossil_subsector_logit") ->
-      L211.TFFSubsectorLogit
-
-    L211.TFFTechProduction_USA %>%
-      add_title("create the tech to simply pass through state production to USA and calibration technology production") %>%
-      add_units("unitless") %>%
-      add_comments("create the tech to simply pass through state production to USA and calibration technology production") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.TFFTechProduction_USA
-
-    L211.TFFTechCoef %>%
-      add_title("create the tech to simply pass through state production to USA and set coefficient as 1") %>%
-      add_units("unitless") %>%
-      add_comments("create the tech to simply pass through state production to USA and set coefficient as 1") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.TFFTechCoef_USA
-
-    L211.TFFTechShrwtInterp %>%
-      add_title("create the tech share-weight interp rule for model future years") %>%
-      add_units("unitless") %>%
-      add_comments("create the tech share-weight interp rule for model future years") %>%
-      add_precursors("L111.Prod_EJ_R_F_Yh_USA") ->
-      L211.TFFTechShrwtInterp_USA
-
-    L211.ResTechCoef_USA %>%
-      add_title("Co-efficients of resource production inputs for unconv heavy oil") %>%
-      add_units("NA") %>%
-      add_comments("A21.globalrsrctech_coef_USA written to all states with unconv heavy oil production") %>%
-      add_legacy_name("L211.ResTechCoef") %>%
-      add_precursors("gcam-usa/A21.globalrsrctech_coef_USA",
-                     "gcam-usa/states_subregions") ->
-      L211.ResTechCoef_USA
-
-    L211.DeleteRsrc_fos_USA %>%
-      add_title("Delete USA fossil resoures and associated subresources") %>%
-      add_units("unitless") %>%
-      add_comments("replaced with more detailed categories of subresources for GCAM-USA") ->
-      L211.DeleteRsrc_fos_USA
-
+    L211.PrimaryCO2Coef_USA <- tag(L211.PrimaryCO2Coef_USA, "Korea fossil CO2 coefficients", "kg C/GJ",
+       "National and province primary fossil carbon coefficients", c(P, F, S, "emissions/A_PrimaryFuelCCoef"))
+    L211.Rsrc_F_USA <- tag(L211.Rsrc_F_USA, "Korea province fossil resource parameters", "EJ; 1975$/GJ",
+       "Province resource markets", c(P, M))
+    L211.RsrcPrice_F_USA <- tag(L211.RsrcPrice_F_USA, "Korea province fossil benchmark prices", "1975$/GJ",
+       "Global GCAM Korea benchmark used unchanged for all provinces", c(P, "L210.RsrcPrice"))
+    L211.RsrcCalProd_USA <- tag(L211.RsrcCalProd_USA, "Korea fossil resource calibrated production", "EJ",
+       "L111 production in model calibration years", P)
+    L211.RsrcTechChange_USA <- tag(L211.RsrcTechChange_USA, "Korea resource technological change", "unitless",
+       "Core GCAM technological change by mapped resource type", c(P, "energy/A10.TechChange"))
+    L211.RsrcCurves_fos_USA <- tag(L211.RsrcCurves_fos_USA, "Korea province fossil supply curves", "EJ; 1975$/GJ",
+       "Provisional L111 resource curves, unchanged", C)
+    L211.ResSubresourceProdLifetime_USA <- tag(L211.ResSubresourceProdLifetime_USA, "Korea reserve production lifetime", "years",
+       "Retain L111 subresource production lifetime assumption", c(P, L))
+    L211.SubresourcePriceAdder_USA <- tag(L211.SubresourcePriceAdder_USA, "Korea subresource price adder", "1975$/GJ",
+       "Core national assumptions; oil omitted where not defined", c(P, "L210.SubresourcePriceAdder"))
+    L211.ReserveCalReserve_USA <- tag(L211.ReserveCalReserve_USA, "Korea historical reserve additions", "EJ",
+       "Preserve L111 back-calculated historical reserves", c(P, L, "L211.ReserveCalReserve"))
+    L211.ResReserveTechLifetime_USA <- tag(L211.ResReserveTechLifetime_USA, "Korea reserve technology lifetime", "years",
+       "Copy Global GCAM Korea technology lifetime", c(P, "L210.ResReserveTechLifetime"))
+    L211.ResReserveTechDeclinePhase_USA <- tag(L211.ResReserveTechDeclinePhase_USA, "Korea reserve technology decline phase", "fraction",
+       "Copy national decline phase", c(P, "L210.ResReserveTechDeclinePhase"))
+    L211.ResReserveTechProfitShutdown_USA <- tag(L211.ResReserveTechProfitShutdown_USA, "Korea reserve technology shutdown parameters", "unitless",
+       "Copy national profit shutdown parameters", c(P, "L210.ResReserveTechProfitShutdown"))
+    L211.ResReserveTechInvestmentInput_USA <- tag(L211.ResReserveTechInvestmentInput_USA, "Korea reserve investment tracking inputs", "mixed",
+       "Retain GCAM resource investment assumptions and capital-energy tracking", c(P, L))
+    L211.ResReserveTechShrwt_fossil_USA <- tag(L211.ResReserveTechShrwt_fossil_USA, "Korea fossil reserve technology share weights", "unitless",
+       "Copy national share weights", c(P, "L210.ResTechShrwt"))
+    L211.Sector_prod_USA <- tag(L211.Sector_prod_USA, "Korea fossil production sectors", "unitless",
+       "National aggregation and province supply sectors", c(P, F, S))
+    L211.Subsector_prod_USA <- tag(L211.Subsector_prod_USA, "Korea province fossil subsector logit", "unitless",
+       "Province production subsectors", c(P, S))
+    L211.SubsShrwtFlt_USA <- tag(L211.SubsShrwtFlt_USA, "Korea province subsector share weights", "unitless",
+       "Calibrated by GCAM", c(P, S))
+    L211.SubsInterpRule_USA <- tag(L211.SubsInterpRule_USA, "Korea fossil subsector interpolation rules", "unitless",
+       "Single Korea national production subsector per fuel", c(P, S, I, "gcam-usa/A10.subsector_interp_states"))
+    L211.TechShrwt_USA <- tag(L211.TechShrwt_USA, "Korea province production technology share weights", "unitless",
+       "Retain original pass-through technology calibration", c(P, S))
+    L211.TechCoef_USA <- tag(L211.TechCoef_USA, "Korea province production technology coefficients", "unitless",
+       "Pass-through of province resources with coefficient 1", c(P, S))
+    L211.TechCal_USA <- tag(L211.TechCal_USA, "Korea province fossil technology calibration", "EJ",
+       "Positive historical production from L111", P)
+    L211.TFFSubsectorLogit <- tag(L211.TFFSubsectorLogit, "Korea national fossil subsector logit", "unitless",
+       "One national production aggregation per fuel", G)
+    L211.TFFTechProduction_USA <- tag(L211.TFFTechProduction_USA, "Korea national fossil pass-through production", "EJ",
+       "Aggregate calibrated province production into South Korea", P)
+    L211.TFFTechCoef_USA <- tag(L211.TFFTechCoef_USA, "Korea national fossil pass-through coefficients", "unitless",
+       "Unit production coefficient and province input market", P)
+    L211.TFFTechShrwtInterp_USA <- tag(L211.TFFTechShrwtInterp_USA, "Korea national fossil technology interpolation", "unitless",
+       "Retain original fixed future technology share-weight rule", P)
+    L211.ResTechCoef_USA <- tag(L211.ResTechCoef_USA, "Korea unconventional heavy oil production inputs", "unitless",
+       "Empty if no unconventional heavy oil resources in L111", c(C, M, "gcam-usa/A21.globalrsrctech_coef_USA")) %>%
+       add_legacy_name("L211.ResTechCoef")
+    L211.DeleteRsrc_fos_USA <- tag(L211.DeleteRsrc_fos_USA, "Delete existing South Korea fossil resources", "unitless",
+       "Replace national resource extraction by province resource sectors", P)
 
     return_data(L211.PrimaryCO2Coef_USA,
                 L211.Rsrc_F_USA,

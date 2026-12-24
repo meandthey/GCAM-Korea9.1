@@ -1,16 +1,17 @@
 # Copyright 2019 Battelle Memorial Institute; see the LICENSE file.
 
-#' module_gcamusa_batch_resources_fossil_USA_xml
+#' module_gcamkorea_resources_fossil_xml
 #'
-#' Construct XML data structure for \code{resources_USA.xml}.
+#' Construct the GCAM-Korea XML data structure for \code{resources_fossil_KOR.xml}.
+#' Legacy L211 input names and ModelInterface headers remain unchanged.
 #'
 #' @param command API command to execute
 #' @param ... other optional parameters, depending on command
 #' @return Depends on \code{command}: either a vector of required inputs,
 #' a vector of output names, or (if \code{command} is "MAKE") all
-#' the generated outputs: \code{resources_fossil_USA.xml}. The corresponding file in the
+#' the generated outputs: \code{resources_fossil_KOR.xml}. The corresponding file in the
 #' original data system was \code{batch_resources_USA_xml.R} (gcamusa XML).
-module_gcamusa_batch_resources_fossil_USA_xml <- function(command, ...) {
+module_gcamkorea_resources_fossil_xml <- function(command, ...) {
   if(command == driver.DECLARE_INPUTS) {
     return(c("L211.PrimaryCO2Coef_USA",
              "L211.Rsrc_F_USA",
@@ -41,7 +42,7 @@ module_gcamusa_batch_resources_fossil_USA_xml <- function(command, ...) {
              "L211.DeleteRsrc_fos_USA"
              ))
   } else if(command == driver.DECLARE_OUTPUTS) {
-    return(c(XML = "resources_fossil_USA.xml"))
+    return(c(XML = "resources_fossil_KOR.xml"))
   } else if(command == driver.MAKE) {
 
     all_data <- list(...)[[1]]
@@ -96,13 +97,24 @@ module_gcamusa_batch_resources_fossil_USA_xml <- function(command, ...) {
       rename(subresource = reserve.subresource,
              technology = resource.reserve.technology)
 
+    # The national fossil production sectors use a trial market.
+    # gcamkorea.KOR_REGION is defined in constants.R as "South Korea".
     L211.SectorUseTrialMarket_tra <- L211.Sector_prod_USA %>%
-      filter(region == gcam.USA_REGION) %>%
+      filter(region == gcamkorea.KOR_REGION) %>%
       select(region, supplysector) %>%
       mutate(use.trial.market = 1)
 
-    # Produce outputs
-    create_xml("resources_fossil_USA.xml") %>%
+    # Verify that national trial markets and resource deletion target Korea.
+    if (nrow(L211.SectorUseTrialMarket_tra) == 0L ||
+        !all(L211.DeleteRsrc_fos_USA$region == gcamkorea.KOR_REGION) ||
+        nrow(L211.DeleteRsrc_fos_USA) == 0L) {
+      stop("Korea fossil XML: missing national trial market or invalid resource deletion region.",
+           call. = FALSE)
+    }
+
+    # Produce outputs. add_logit_tables_xml resolves NA logit.type to the
+    # default GCAM logit, as in the original module.
+    fossil_xml <- create_xml("resources_fossil_KOR.xml") %>%
       add_xml_data(L211.DeleteRsrc_fos_USA, "DeleteRsrc") %>%
       # resource curve
       add_xml_data(L211.PrimaryCO2Coef_USA, "CarbonCoef") %>%
@@ -135,9 +147,16 @@ module_gcamusa_batch_resources_fossil_USA_xml <- function(command, ...) {
       add_logit_tables_xml(L211.TFFSubsectorLogit, "SubsectorLogit") %>%
       add_xml_data(L211.TFFTechProduction_USA, "Production") %>%
       add_xml_data(L211.TFFTechCoef_USA, "TechCoef") %>%
-      add_xml_data(L211.TFFTechShrwtInterp_USA,"TechInterp") %>%
-      # inputs to unconventional heavy oil
-      add_xml_data(L211.ResTechCoef_USA, "ResReserveTechCoefMkt") %>%
+      add_xml_data(L211.TFFTechShrwtInterp_USA, "TechInterp")
+
+    # Korea currently has no unconventional heavy oil production technology.
+    # Only append this table if the upstream module provides actual rows.
+    if (nrow(L211.ResTechCoef_USA) > 0L) {
+      fossil_xml <- fossil_xml %>%
+        add_xml_data(L211.ResTechCoef_USA, "ResReserveTechCoefMkt")
+    }
+
+    fossil_xml %>%
       add_precursors("L211.PrimaryCO2Coef_USA",
                      "L211.Rsrc_F_USA",
                      "L211.RsrcPrice_F_USA",
@@ -166,9 +185,9 @@ module_gcamusa_batch_resources_fossil_USA_xml <- function(command, ...) {
                      "L211.ResTechCoef_USA",
                      "L211.DeleteRsrc_fos_USA"
                      ) ->
-      resources_fossil_USA.xml
+      resources_fossil_KOR.xml
 
-    return_data(resources_fossil_USA.xml)
+    return_data(resources_fossil_KOR.xml)
   } else {
     stop("Unknown command")
   }

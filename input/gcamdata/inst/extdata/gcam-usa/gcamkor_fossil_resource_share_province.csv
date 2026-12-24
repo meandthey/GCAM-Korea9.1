@@ -1,0 +1,76 @@
+# File: gcamkor_fossil_resource_share_province.csv
+# Title: Provisional Korea province fossil resource allocation shares
+# Units: share: fraction (0-1); reference_year: year
+# Source: gcamkor_primary_energy_prod_share_province.csv; 2025 Regional Energy Statistical Yearbook, table I-2
+# Description: Development-only proxy using 2021 production shares, not measured reserves. Oil has no observed production shares in this source; natural gas shares are used provisionally for crude and unconventional oil. Apply shares to each national resource grade; reserve.subresource mapping is handled in L111.
+# Column types: cccnci
+# ----------
+province,resource,subresource,share,proxy_energy_source,reference_year
+SL,coal,coal,0,coal,2021
+BS,coal,coal,0,coal,2021
+DG,coal,coal,0,coal,2021
+IC,coal,coal,0,coal,2021
+GJ,coal,coal,0,coal,2021
+DJ,coal,coal,0,coal,2021
+UL,coal,coal,0,coal,2021
+SJ,coal,coal,0,coal,2021
+GG,coal,coal,0,coal,2021
+GW,coal,coal,0.916248142837297,coal,2021
+CB,coal,coal,0,coal,2021
+CN,coal,coal,0,coal,2021
+JB,coal,coal,0,coal,2021
+JN,coal,coal,0.0837518571627028,coal,2021
+GB,coal,coal,0,coal,2021
+GN,coal,coal,0,coal,2021
+JJ,coal,coal,0,coal,2021
+SL,natural gas,natural gas,0,natural gas,2021
+BS,natural gas,natural gas,0,natural gas,2021
+DG,natural gas,natural gas,0,natural gas,2021
+IC,natural gas,natural gas,0,natural gas,2021
+GJ,natural gas,natural gas,0,natural gas,2021
+DJ,natural gas,natural gas,0,natural gas,2021
+UL,natural gas,natural gas,1,natural gas,2021
+SJ,natural gas,natural gas,0,natural gas,2021
+GG,natural gas,natural gas,0,natural gas,2021
+GW,natural gas,natural gas,0,natural gas,2021
+CB,natural gas,natural gas,0,natural gas,2021
+CN,natural gas,natural gas,0,natural gas,2021
+JB,natural gas,natural gas,0,natural gas,2021
+JN,natural gas,natural gas,0,natural gas,2021
+GB,natural gas,natural gas,0,natural gas,2021
+GN,natural gas,natural gas,0,natural gas,2021
+JJ,natural gas,natural gas,0,natural gas,2021
+SL,crude oil,crude oil,0,natural gas,2021
+BS,crude oil,crude oil,0,natural gas,2021
+DG,crude oil,crude oil,0,natural gas,2021
+IC,crude oil,crude oil,0,natural gas,2021
+GJ,crude oil,crude oil,0,natural gas,2021
+DJ,crude oil,crude oil,0,natural gas,2021
+UL,crude oil,crude oil,1,natural gas,2021
+SJ,crude oil,crude oil,0,natural gas,2021
+GG,crude oil,crude oil,0,natural gas,2021
+GW,crude oil,crude oil,0,natural gas,2021
+CB,crude oil,crude oil,0,natural gas,2021
+CN,crude oil,crude oil,0,natural gas,2021
+JB,crude oil,crude oil,0,natural gas,2021
+JN,crude oil,crude oil,0,natural gas,2021
+GB,crude oil,crude oil,0,natural gas,2021
+GN,crude oil,crude oil,0,natural gas,2021
+JJ,crude oil,crude oil,0,natural gas,2021
+SL,crude oil,unconventional oil,0,natural gas,2021
+BS,crude oil,unconventional oil,0,natural gas,2021
+DG,crude oil,unconventional oil,0,natural gas,2021
+IC,crude oil,unconventional oil,0,natural gas,2021
+GJ,crude oil,unconventional oil,0,natural gas,2021
+DJ,crude oil,unconventional oil,0,natural gas,2021
+UL,crude oil,unconventional oil,1,natural gas,2021
+SJ,crude oil,unconventional oil,0,natural gas,2021
+GG,crude oil,unconventional oil,0,natural gas,2021
+GW,crude oil,unconventional oil,0,natural gas,2021
+CB,crude oil,unconventional oil,0,natural gas,2021
+CN,crude oil,unconventional oil,0,natural gas,2021
+JB,crude oil,unconventional oil,0,natural gas,2021
+JN,crude oil,unconventional oil,0,natural gas,2021
+GB,crude oil,unconventional oil,0,natural gas,2021
+GN,crude oil,unconventional oil,0,natural gas,2021
+JJ,crude oil,unconventional oil,0,natural gas,2021

@@ -1,0 +1,11 @@
+# File: gcamkor_A10.fossil_subsector_logit.csv
+# Title: Korea national fossil production subsector logit assumptions
+# Units: unitless
+# Source: GCAM-USA 9.1 A10.fossil_subsector_logit.csv; GCAM-Korea single production aggregation assumption
+# Description: Replace Alaska and Lower48 with a single Korea production subsector per fossil fuel; retain original parameter values.
+# Column types: ccic
+# ----------
+supplysector,subsector,logit.exponent,logit.type
+coal production,Korea coal production,-6,absolute-cost-logit
+crude oil production,Korea crude oil production,-6,absolute-cost-logit
+natural gas production,Korea natural gas production,-6,absolute-cost-logit
