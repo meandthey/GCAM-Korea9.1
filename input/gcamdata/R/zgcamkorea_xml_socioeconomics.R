@@ -1,16 +1,17 @@
 # Copyright 2019 Battelle Memorial Institute; see the LICENSE file.
 
-#' module_gcamusa_socioeconomics_xml
+#' module_gcamkorea_socioeconomics_xml
 #'
-#' Construct XML data structure for \code{socioeconomics_USA.xml}.
+#' Construct the GCAM-Korea XML data structure for \code{socioeconomics_KOR.xml}.
+#' Legacy L201 input names and ModelInterface headers remain unchanged.
 #'
 #' @param command API command to execute
 #' @param ... other optional parameters, depending on command
 #' @return Depends on \code{command}: either a vector of required inputs,
 #' a vector of output names, or (if \code{command} is "MAKE") all
-#' the generated outputs: \code{socioeconomics_USA.xml}. The corresponding file in the
+#' the generated outputs: \code{socioeconomics_KOR.xml}. The corresponding file in the
 #' original data system was \code{batch_socioeconomics_USA.xml} (gcamusa XML).
-module_gcamusa_socioeconomics_xml <- function(command, ...) {
+module_gcamkorea_socioeconomics_xml <- function(command, ...) {
   if(command == driver.DECLARE_INPUTS) {
     return(c("L201.Pop_GCAMUSA",
              "L201.GDP_GCAMUSA",
@@ -25,8 +26,10 @@ module_gcamusa_socioeconomics_xml <- function(command, ...) {
              "L201.CapResourcePrice_USA",
              "L201.CapitalLink_USA"))
   } else if(command == driver.DECLARE_OUTPUTS) {
-    return(c(XML = "socioeconomics_USA.xml"))
+    return(c(XML = "socioeconomics_KOR.xml"))
   } else if(command == driver.MAKE) {
+
+    ignore.region <- NULL  # silence package check notes
 
     all_data <- list(...)[[1]]
 
@@ -47,8 +50,10 @@ module_gcamusa_socioeconomics_xml <- function(command, ...) {
 
     # ===================================================
 
+    # Preserve original XML table order and ModelInterface schema.
+    # The L201 inputs contain Korean region names and values.
     # Produce outputs
-    create_xml("socioeconomics_USA.xml") %>%
+    create_xml("socioeconomics_KOR.xml") %>%
       add_xml_data(L201.Pop_national_updated_USA, "Pop") %>%
       add_xml_data(L201.GDP_national_updated_USA, "GDP") %>%
       add_xml_data(L201.DeleteRsrc_USA, "DeleteRsrc") %>%
@@ -73,9 +78,9 @@ module_gcamusa_socioeconomics_xml <- function(command, ...) {
                      "L201.CapResource_USA",
                      "L201.CapResourcePrice_USA",
                      "L201.CapitalLink_USA") ->
-      socioeconomics_USA.xml
+      socioeconomics_KOR.xml
 
-    return_data(socioeconomics_USA.xml)
+    return_data(socioeconomics_KOR.xml)
   } else {
     stop("Unknown command")
   }

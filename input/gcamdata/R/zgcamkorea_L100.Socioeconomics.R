@@ -12,7 +12,7 @@
 #'   for compatibility with existing downstream GCAM-USA chunks.
 #' @importFrom dplyr arrange bind_rows filter group_by left_join mutate rename select ungroup
 #' @importFrom tidyr complete nesting
-module_gcamusa_L100.Socioeconomics <- function(command, ...) {
+module_gcamkorea_L100.Socioeconomics <- function(command, ...) {
   if(command == driver.DECLARE_INPUTS) {
     return(c(FILE = "gcam-usa/states_subregions",
              FILE = "gcam-usa/gcamkor_Census_pop",
