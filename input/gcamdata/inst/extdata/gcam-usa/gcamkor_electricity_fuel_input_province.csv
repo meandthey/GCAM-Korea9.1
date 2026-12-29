@@ -1,0 +1,59 @@
+# File: gcamkor_electricity_fuel_input_province.csv
+# Title: Korea observed thermal plant fuel consumption by province and fuel
+# Units: EJ
+# Source: KEPCO Statistics of Electric Power in Korea No. 91 (2021), tables 6 and 10
+# Description: Partial coverage: KEPCO, five generation subsidiaries and four private companies only. 2021 fuel heat consumption converted from million kcal (1 = 4.1868e-9 EJ); reported calorific basis. Actual fuel, not generation technology: coal; heavy oil plus diesel as refined liquids; LNG as gas. Includes combined heat and power fuel; no electricity/heat split, no HHV/LHV adjustment. Plant details retained; aggregate rows excluded; four documented name/location exceptions. KEPCO island diesel aggregate allocated by provincial island capacity in table 10. Zero means no reported fuel in covered plants, not necessarily zero actual use. No scaling to national all-plant totals; not a complete calibrated electricity energy balance.
+# Column types: ccin
+# ----------
+province,fuel,year,value
+SL,coal,2021,0
+SL,refined liquids,2021,0
+SL,gas,2021,0.033635717520948
+BS,coal,2021,0
+BS,refined liquids,2021,0
+BS,gas,2021,0.054532567584
+DG,coal,2021,0
+DG,refined liquids,2021,0
+DG,gas,2021,0
+IC,coal,2021,0.2650450662702
+IC,refined liquids,2021,0.0023098902172943
+IC,gas,2021,0.214022951429324
+GJ,coal,2021,0
+GJ,refined liquids,2021,0
+GJ,gas,2021,0
+DJ,coal,2021,0
+DJ,refined liquids,2021,0
+DJ,gas,2021,0
+UL,coal,2021,0
+UL,refined liquids,2021,0.010316944753056
+UL,gas,2021,0.053271273066264
+SJ,coal,2021,0
+SJ,refined liquids,2021,0
+SJ,gas,2021,0.0277935663653172
+GG,coal,2021,0
+GG,refined liquids,2021,1.37417189705336e-05
+GG,gas,2021,0.124029220439995
+GW,coal,2021,0.112466779665444
+GW,refined liquids,2021,9.805359996e-05
+GW,gas,2021,0.0066057195132
+CB,coal,2021,0
+CB,refined liquids,2021,0
+CB,gas,2021,0
+CN,coal,2021,0.835256191975265
+CN,refined liquids,2021,0.00219552853776416
+CN,gas,2021,0.0772354192744224
+JB,coal,2021,0
+JB,refined liquids,2021,0.000224142704986037
+JB,gas,2021,0.0154315579000644
+JN,coal,2021,0.065425527759312
+JN,refined liquids,2021,0.00085777914506261
+JN,gas,2021,0.051143338769814
+GB,coal,2021,0
+GB,refined liquids,2021,0.000564937335455271
+GB,gas,2021,0.0117024744384
+GN,coal,2021,0.298849544865
+GN,refined liquids,2021,0.000306494566888389
+GN,gas,2021,0
+JJ,coal,2021,0
+JJ,refined liquids,2021,0.0028472343789803
+JJ,gas,2021,0.013206778301574

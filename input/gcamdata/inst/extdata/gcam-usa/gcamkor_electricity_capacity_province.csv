@@ -1,0 +1,195 @@
+# File: gcamkor_electricity_capacity_province.csv
+# Title: Korea year-end electricity capacity by province and fuel
+# Units: GW
+# Source: KEPCO Statistics of Electric Power in Korea, tables 8-2 and 8-3; 2021
+# Description: Observed years only; source regional totals retained without national rescaling. Coal combines anthracite and bituminous coal; gas is LNG; oil is refined liquids. Hydro excludes pumped storage; solar PV is photovoltaic; biomass includes bio-heavy oil. Renewables subtotal replaced by breakdown, not added. Pumped storage, renewables_other and others retained as source categories; not final GCAM fuel mapping. Waste classification changed in 2020. No calibration, historic interpolation or correction for own-use/CHP. Converted from kW (1 kW = 1e-6 GW).
+# Column types: ccin
+# ----------
+province,fuel,year,value
+SL,nuclear,2021,0
+SL,coal,2021,0
+SL,gas,2021,0.802346
+SL,refined liquids,2021,0
+SL,hydro,2021,0.000316
+SL,solar PV,2021,0.042593405
+SL,wind,2021,0
+SL,biomass,2021,0.006865
+SL,pumped storage,2021,0
+SL,renewables_other,2021,0.0678
+SL,others,2021,0.02795
+BS,nuclear,2021,4.55
+BS,coal,2021,0.019
+BS,gas,2021,1.845836
+BS,refined liquids,2021,0
+BS,hydro,2021,1e-05
+BS,solar PV,2021,0.14440059
+BS,wind,2021,0.000758
+BS,biomass,2021,0.00669
+BS,pumped storage,2021,0
+BS,renewables_other,2021,0.04728
+BS,others,2021,0.0339
+DG,nuclear,2021,0
+DG,coal,2021,0.0729
+DG,gas,2021,0.3707
+DG,refined liquids,2021,0.0435
+DG,hydro,2021,0.00356
+DG,solar PV,2021,0.10604907
+DG,wind,2021,0
+DG,biomass,2021,0.0045
+DG,pumped storage,2021,0
+DG,renewables_other,2021,0.001407
+DG,others,2021,0.0099
+IC,nuclear,2021,0
+IC,coal,2021,5.08
+IC,gas,2021,8.576747
+IC,refined liquids,2021,0.03623
+IC,hydro,2021,0.012599
+IC,solar PV,2021,0.09343497
+IC,wind,2021,0.049
+IC,biomass,2021,0.07823
+IC,pumped storage,2021,0
+IC,renewables_other,2021,0.21372
+IC,others,2021,0.03328
+GJ,nuclear,2021,0
+GJ,coal,2021,0
+GJ,gas,2021,0.115246
+GJ,refined liquids,2021,0
+GJ,hydro,2021,0.00183
+GJ,solar PV,2021,0.220195861
+GJ,wind,2021,0
+GJ,biomass,2021,0.00212
+GJ,pumped storage,2021,0
+GJ,renewables_other,2021,0.000315
+GJ,others,2021,0.00436
+DJ,nuclear,2021,0
+DJ,coal,2021,0
+DJ,gas,2021,0.0483
+DJ,refined liquids,2021,0
+DJ,hydro,2021,0
+DJ,solar PV,2021,0.0405587
+DJ,wind,2021,0
+DJ,biomass,2021,9.9e-05
+DJ,pumped storage,2021,0
+DJ,renewables_other,2021,0.007165
+DJ,others,2021,0.088
+UL,nuclear,2021,2.8
+UL,coal,2021,0
+UL,gas,2021,2.5147
+UL,refined liquids,2021,1.2
+UL,hydro,2021,3e-04
+UL,solar PV,2021,0.073863845
+UL,wind,2021,0.00165
+UL,biomass,2021,0
+UL,pumped storage,2021,0
+UL,renewables_other,2021,0.029738
+UL,others,2021,0.0219
+SJ,nuclear,2021,0
+SJ,coal,2021,0
+SJ,gas,2021,0.530441
+SJ,refined liquids,2021,0
+SJ,hydro,2021,0.00231
+SJ,solar PV,2021,0.0558513
+SJ,wind,2021,0
+SJ,biomass,2021,0.005
+SJ,pumped storage,2021,0
+SJ,renewables_other,2021,0.00528
+SJ,others,2021,0.00325
+GG,nuclear,2021,0
+GG,coal,2021,0.253355
+GG,gas,2021,17.611857
+GG,refined liquids,2021,0.04365
+GG,hydro,2021,0.276118
+GG,solar PV,2021,1.130362475
+GG,wind,2021,0.005326
+GG,biomass,2021,0.059703
+GG,pumped storage,2021,0.4
+GG,renewables_other,2021,0.45391
+GG,others,2021,0.059064
+GW,nuclear,2021,0
+GW,coal,2021,3.634
+GW,gas,2021,1.2792
+GW,refined liquids,2021,0
+GW,hydro,2021,0.520095
+GW,solar PV,2021,1.416016663
+GW,wind,2021,0.459468
+GW,biomass,2021,0.358515
+GW,pumped storage,2021,1
+GW,renewables_other,2021,0.015096
+GW,others,2021,0.01339
+CB,nuclear,2021,0
+CB,coal,2021,0
+CB,gas,2021,0
+CB,refined liquids,2021,0.0583
+CB,hydro,2021,0.519004
+CB,solar PV,2021,1.005679566
+CB,wind,2021,0
+CB,biomass,2021,0.00254
+CB,pumped storage,2021,0
+CB,renewables_other,2021,0.0198
+CB,others,2021,0.049907
+CN,nuclear,2021,0
+CN,coal,2021,18.246058
+CN,gas,2021,3.71345
+CN,refined liquids,2021,0.46987
+CN,hydro,2021,0.039925
+CN,solar PV,2021,2.32864631
+CN,wind,2021,0.00202
+CN,biomass,2021,0.37397
+CN,pumped storage,2021,0
+CN,renewables_other,2021,0.41025
+CN,others,2021,0.00928
+JB,nuclear,2021,0
+JB,coal,2021,0.695369
+JB,gas,2021,0.7184
+JB,refined liquids,2021,0.00734
+JB,hydro,2021,0.080857
+JB,solar PV,2021,3.494276985
+JB,wind,2021,0.0795
+JB,biomass,2021,0.169703
+JB,pumped storage,2021,0.6
+JB,renewables_other,2021,0.007005
+JB,others,2021,0.074695
+JN,nuclear,2021,5.9
+JN,coal,2021,0.9811
+JN,gas,2021,2.3789
+JN,refined liquids,2021,0.02244
+JN,hydro,2021,0.039971
+JN,solar PV,2021,4.11688309
+JN,wind,2021,0.345975
+JN,biomass,2021,0.002923
+JN,pumped storage,2021,0
+JN,renewables_other,2021,0.05108
+JN,others,2021,0.02309
+GB,nuclear,2021,10
+GB,coal,2021,0.1561
+GB,gas,2021,0.3616
+GB,refined liquids,2021,0.0185
+GB,hydro,2021,0.180155
+GB,solar PV,2021,2.457595714
+GB,wind,2021,0.42116
+GB,biomass,2021,0.0035
+GB,pumped storage,2021,1.4
+GB,renewables_other,2021,0.005878
+GB,others,2021,0.038935
+GN,nuclear,2021,0
+GN,coal,2021,8.2
+GN,gas,2021,0
+GN,refined liquids,2021,0.02719
+GN,hydro,2021,0.163469
+GN,solar PV,2021,1.267289034
+GN,wind,2021,0.048586
+GN,biomass,2021,0.014535
+GN,pumped storage,2021,1.3
+GN,renewables_other,2021,0.002715
+GN,others,2021,0.004683
+JJ,nuclear,2021,0
+JJ,coal,2021,0
+JJ,gas,2021,0.333734
+JJ,refined liquids,2021,0.233135
+JJ,hydro,2021,0.0008164
+JJ,solar PV,2021,0.527450445
+JJ,wind,2021,0.2946
+JJ,biomass,2021,0.357139
+JJ,pumped storage,2021,0
+JJ,renewables_other,2021,5e-04
+JJ,others,2021,0.0192
